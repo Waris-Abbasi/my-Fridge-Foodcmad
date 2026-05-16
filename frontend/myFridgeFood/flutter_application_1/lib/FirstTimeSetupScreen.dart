@@ -35,7 +35,8 @@ class FirstTimeSetupScreen extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => CreateFridgeScreen(userId: userId),
+                      builder: (_) =>
+                          CreateFridgeScreen(userId: userId, userName: ''),
                     ),
                   );
                 },

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'api_service.dart';
-import 'main_screen.dart';
 
 class JoinFridgeScreen extends StatefulWidget {
   final int userId;
@@ -15,7 +14,7 @@ class _JoinFridgeScreenState extends State<JoinFridgeScreen> {
   final TextEditingController fridgeIdController = TextEditingController();
   bool isLoading = false;
 
-  void joinFridge() async {
+  void sendRequest() async {
     String fridgeIdText = fridgeIdController.text.trim();
 
     if (fridgeIdText.isEmpty) {
@@ -28,33 +27,15 @@ class _JoinFridgeScreenState extends State<JoinFridgeScreen> {
     setState(() => isLoading = true);
 
     try {
-      var response = await ApiService.joinFridge(
-        int.parse(fridgeIdText),
-        widget.userId,
-      );
+      await ApiService.sendJoinRequest(int.parse(fridgeIdText), widget.userId);
 
       setState(() => isLoading = false);
 
-      if (response == true) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text("Joined Successfully 🎉")));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Request Sent ⏳")));
 
-        // 👉 Navigate to Home / Fridge Screen
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (_) => MainScreen(
-              userId: widget.userId,
-              fridgeId: int.parse(fridgeIdController.text),
-            ),
-          ),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Already joined or error")),
-        );
-      }
+      Navigator.pop(context);
     } catch (e) {
       setState(() => isLoading = false);
 
@@ -67,43 +48,97 @@ class _JoinFridgeScreenState extends State<JoinFridgeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Join Fridge")),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            const SizedBox(height: 30),
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF56ab2f), Color(0xFFa8e063)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              const SizedBox(height: 40),
 
-            const Text(
-              "Enter Fridge ID to Join",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+              const Icon(Icons.kitchen, size: 80, color: Colors.white),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-            TextField(
-              controller: fridgeIdController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                hintText: "Fridge ID",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+              const Text(
+                "Join a Fridge",
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
                 ),
               ),
-            ),
 
-            const SizedBox(height: 30),
+              const SizedBox(height: 40),
 
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: isLoading ? null : joinFridge,
-                child: isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text("Join"),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(30),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      TextField(
+                        controller: fridgeIdController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(Icons.numbers),
+                          hintText: "Enter Fridge ID",
+                          filled: true,
+                          fillColor: Colors.grey.shade100,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(15),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 30),
+
+                      SizedBox(
+                        width: double.infinity,
+                        height: 55,
+                        child: ElevatedButton(
+                          onPressed: isLoading ? null : sendRequest,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                          ),
+                          child: isLoading
+                              ? const CircularProgressIndicator(
+                                  color: Colors.white,
+                                )
+                              : const Text(
+                                  "Send Request",
+                                  style: TextStyle(fontSize: 18),
+                                ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      const Text(
+                        "Owner approval required",
+                        style: TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

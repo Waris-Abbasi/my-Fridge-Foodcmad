@@ -19,25 +19,40 @@ class _EditItemScreenState extends State<EditItemScreen> {
   late TextEditingController nameController;
   late TextEditingController qtyController;
   late TextEditingController expiryController;
+
   String selectedUnit = 'Kg';
+
   bool _isSaving = false;
-  bool _isFreezer = false; // Freezer toggle
+  bool _isFreezer = false;
 
   final List<String> units = ['Kg', 'Liters', 'Pieces', 'Pack'];
 
   @override
   void initState() {
     super.initState();
+
     nameController = TextEditingController(
       text: widget.item['item_Name'] ?? '',
     );
+
     qtyController = TextEditingController(
       text: (widget.item['quantity'] ?? '').toString(),
     );
-    expiryController = TextEditingController(
-      text: widget.item['expiry_Date'] ?? '',
-    );
+
+    // ✅ SAFE DATE FORMAT
+    String expiry = '';
+
+    if (widget.item['expiry_Date'] != null) {
+      expiry = widget.item['expiry_Date']
+          .toString()
+          .split(' ')[0]
+          .split('T')[0];
+    }
+
+    expiryController = TextEditingController(text: expiry);
+
     selectedUnit = widget.item['unit'] ?? 'Kg';
+
     _isFreezer = widget.item['isFreezer'] ?? false;
   }
 
@@ -63,6 +78,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey.shade50,
+
       appBar: AppBar(
         title: const Text(
           "Edit Item Details",
@@ -76,16 +92,20 @@ class _EditItemScreenState extends State<EditItemScreen> {
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
         ),
       ),
+
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
+
           child: Column(
             children: [
               Container(
                 padding: const EdgeInsets.all(20),
+
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
+
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.05),
@@ -94,8 +114,10 @@ class _EditItemScreenState extends State<EditItemScreen> {
                     ),
                   ],
                 ),
+
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+
                   children: [
                     const Text(
                       "Update Information",
@@ -105,9 +127,10 @@ class _EditItemScreenState extends State<EditItemScreen> {
                         color: Colors.blueGrey,
                       ),
                     ),
+
                     const SizedBox(height: 20),
 
-                    // Item Name
+                    // 🔹 ITEM NAME
                     TextField(
                       controller: nameController,
                       decoration: _inputStyle(
@@ -115,31 +138,39 @@ class _EditItemScreenState extends State<EditItemScreen> {
                         Icons.edit_note_rounded,
                       ),
                     ),
+
                     const SizedBox(height: 16),
 
-                    // Quantity & Unit
+                    // 🔹 QUANTITY + UNIT
                     Row(
                       children: [
                         Expanded(
                           flex: 2,
+
                           child: TextField(
                             controller: qtyController,
                             keyboardType: TextInputType.number,
+
                             decoration: _inputStyle(
                               "Qty",
                               Icons.numbers_rounded,
                             ),
                           ),
                         ),
+
                         const SizedBox(width: 12),
+
                         Expanded(
                           flex: 3,
+
                           child: DropdownButtonFormField<String>(
                             initialValue: selectedUnit,
+
                             decoration: _inputStyle(
                               "Unit",
                               Icons.straighten_rounded,
                             ),
+
                             items: units
                                 .map(
                                   (u) => DropdownMenuItem(
@@ -148,35 +179,66 @@ class _EditItemScreenState extends State<EditItemScreen> {
                                   ),
                                 )
                                 .toList(),
-                            onChanged: (v) => setState(() => selectedUnit = v!),
+
+                            onChanged: (v) {
+                              setState(() {
+                                selectedUnit = v!;
+                              });
+                            },
                           ),
                         ),
                       ],
                     ),
+
                     const SizedBox(height: 16),
 
-                    // Expiry
+                    // 🔹 EXPIRY DATE
                     TextField(
                       controller: expiryController,
                       readOnly: true,
+
                       decoration: _inputStyle(
                         "Expiry Date",
                         Icons.calendar_today,
                       ),
+
                       onTap: () async {
+                        FocusScope.of(context).unfocus();
+
+                        DateTime initialDate = DateTime.now();
+
+                        try {
+                          if (expiryController.text.trim().isNotEmpty) {
+                            String cleanDate = expiryController.text
+                                .trim()
+                                .split(' ')[0]
+                                .split('T')[0];
+
+                            DateTime? parsed = DateTime.tryParse(cleanDate);
+
+                            if (parsed != null) {
+                              initialDate = parsed;
+                            }
+                          }
+                        } catch (e) {
+                          initialDate = DateTime.now();
+                        }
+
                         DateTime? picked = await showDatePicker(
                           context: context,
-                          initialDate: expiryController.text.isNotEmpty
-                              ? DateTime.parse(expiryController.text)
-                              : DateTime.now(),
-                          firstDate: DateTime.now(),
+                          initialDate: initialDate,
+                          firstDate: DateTime(2020),
                           lastDate: DateTime(2100),
                         );
+
                         if (picked != null) {
+                          String formattedDate =
+                              "${picked.year.toString().padLeft(4, '0')}-"
+                              "${picked.month.toString().padLeft(2, '0')}-"
+                              "${picked.day.toString().padLeft(2, '0')}";
+
                           setState(() {
-                            expiryController.text = picked
-                                .toIso8601String()
-                                .split('T')[0];
+                            expiryController.text = formattedDate;
                           });
                         }
                       },
@@ -184,17 +246,23 @@ class _EditItemScreenState extends State<EditItemScreen> {
 
                     const SizedBox(height: 20),
 
-                    // Freezer toggle
+                    // 🔹 FREEZER SWITCH
                     Row(
                       children: [
                         const Text(
                           "Freezer Item?",
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
+
                         Switch(
                           value: _isFreezer,
                           activeThumbColor: Colors.green,
-                          onChanged: (v) => setState(() => _isFreezer = v),
+
+                          onChanged: (v) {
+                            setState(() {
+                              _isFreezer = v;
+                            });
+                          },
                         ),
                       ],
                     ),
@@ -204,21 +272,25 @@ class _EditItemScreenState extends State<EditItemScreen> {
 
               const SizedBox(height: 40),
 
-              // SAVE BUTTON
+              // 🔹 SAVE BUTTON
               SizedBox(
                 width: double.infinity,
                 height: 55,
+
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green.shade600,
                     foregroundColor: Colors.white,
                     elevation: 4,
                     shadowColor: Colors.green.withOpacity(0.4),
+
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
                   ),
+
                   onPressed: _isSaving ? null : _saveChanges,
+
                   child: _isSaving
                       ? const CircularProgressIndicator(color: Colors.white)
                       : const Text(
@@ -230,11 +302,13 @@ class _EditItemScreenState extends State<EditItemScreen> {
                         ),
                 ),
               ),
+
               const SizedBox(height: 15),
 
-              // CANCEL BUTTON
+              // 🔹 CANCEL BUTTON
               TextButton(
                 onPressed: () => Navigator.pop(context),
+
                 child: Text(
                   "Cancel",
                   style: TextStyle(color: Colors.grey.shade600, fontSize: 16),
@@ -252,23 +326,33 @@ class _EditItemScreenState extends State<EditItemScreen> {
 
     final updatedItem = {
       "Item_Id": widget.item['item_Id'],
+
       "Item_Name": nameController.text,
+
       "Quantity":
           double.tryParse(qtyController.text) ?? widget.item['quantity'],
+
       "Unit": selectedUnit,
+
       "Expiry_Date": expiryController.text.isNotEmpty
           ? expiryController.text
-          : widget.item['expiry_Date'],
+          : null,
+
       "Fridge_Id": widget.item['fridge_Id'],
+
       "Cat_Id": widget.item['cat_Id'],
-      "IsFreezer": _isFreezer, // ✅ send to API
+
+      "IsFreezer": _isFreezer,
     };
 
     final success = await ApiService.editItem(updatedItem);
 
     if (success) {
       widget.onUpdated();
-      if (mounted) Navigator.pop(context);
+
+      if (mounted) {
+        Navigator.pop(context);
+      }
     }
 
     setState(() => _isSaving = false);

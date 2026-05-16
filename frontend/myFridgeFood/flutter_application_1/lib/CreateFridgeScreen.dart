@@ -4,8 +4,13 @@ import 'main_screen.dart';
 
 class CreateFridgeScreen extends StatefulWidget {
   final int userId;
+  final String userName;
 
-  const CreateFridgeScreen({super.key, required this.userId});
+  const CreateFridgeScreen({
+    super.key,
+    required this.userId,
+    required this.userName,
+  });
 
   @override
   State<CreateFridgeScreen> createState() => _CreateFridgeScreenState();
@@ -30,7 +35,11 @@ class _CreateFridgeScreenState extends State<CreateFridgeScreen> {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
-          builder: (_) => MainScreen(userId: widget.userId, fridgeId: fridgeId),
+          builder: (_) => MainScreen(
+            userId: widget.userId,
+            fridgeId: fridgeId,
+            userName: widget.userName, // 🔥 FIX
+          ),
         ),
         (route) => false,
       );
@@ -55,6 +64,7 @@ class _CreateFridgeScreenState extends State<CreateFridgeScreen> {
               controller: nameController,
               decoration: const InputDecoration(labelText: "Fridge Name"),
             ),
+
             const SizedBox(height: 20),
 
             DropdownButton<int>(

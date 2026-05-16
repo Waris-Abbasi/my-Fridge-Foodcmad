@@ -1,277 +1,306 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'add_recipie_screen.dart';
 import 'api_service.dart';
 import 'check_ingredients_screen.dart';
 
 class RecipeScreen extends StatefulWidget {
   final int fridgeId;
-  const RecipeScreen({super.key, required this.fridgeId});
+  final int userId;
+  final String userName;
+
+  const RecipeScreen({
+    super.key,
+    required this.fridgeId,
+    required this.userId,
+    required this.userName,
+  });
 
   @override
   State<RecipeScreen> createState() => _RecipeScreenState();
 }
 
 class _RecipeScreenState extends State<RecipeScreen> {
-  List<Map<String, dynamic>> recipes = [];
-  bool isLoading = true;
+  List recipes = [];
+  List filteredRecipes = []; // Filtered list for display
+  bool loading = true;
+
+  // --- Filter Variables ---
+  TextEditingController searchController = TextEditingController();
+  String selectedCategory = "All";
+  List<String> recipeCategories = [
+    "All",
+    "Breakfast",
+    "Lunch",
+    "Dinner",
+    "Dessert",
+    "Snacks",
+  ];
 
   @override
   void initState() {
     super.initState();
-    fetchRecipes();
+    load();
   }
 
-  Future<void> fetchRecipes() async {
-    try {
-      final data = await ApiService.getRecipes(widget.fridgeId);
-      setState(() {
-        recipes = data;
-        isLoading = false;
-      });
-    } catch (e) {
-      setState(() => isLoading = false);
-      debugPrint("Fetch Error: $e");
-    }
+  Future<void> load() async {
+    final data = await ApiService.getRecipes(widget.fridgeId);
+    setState(() {
+      recipes = data;
+      filteredRecipes = data; // Initially show all
+      loading = false;
+    });
   }
 
-  Widget _buildRecipeImage(String? imageData) {
-    if (imageData == null || imageData.isEmpty) {
-      return Container(
-        height: 220,
-        decoration: BoxDecoration(color: Colors.grey[300]),
-        child: const Center(
-          child: Icon(Icons.fastfood, size: 60, color: Colors.grey),
-        ),
-      );
-    }
+  // ---------------- FILTER LOGIC ----------------
+  void applyFilters() {
+    final query = searchController.text.toLowerCase();
+    setState(() {
+      filteredRecipes = recipes.where((r) {
+        final name = (r['recipe_Name'] ?? "").toString().toLowerCase();
 
-    if (imageData.startsWith('http')) {
-      return Image.network(
-        imageData,
-        height: 220,
-        width: double.infinity,
-        fit: BoxFit.cover,
-      );
-    } else {
-      return Image.memory(
-        base64Decode(imageData),
-        height: 220,
-        width: double.infinity,
-        fit: BoxFit.cover,
-      );
-    }
+        // 1. Search Filter
+        bool matchesSearch = name.contains(query);
+
+        // 2. Category Filter (Assuming your API returns 'cat_Name' for recipes too)
+        bool matchesCategory =
+            selectedCategory == "All" ||
+            (r['cat_Name'] ?? "") == selectedCategory;
+
+        return matchesSearch && matchesCategory;
+      }).toList();
+    });
   }
 
-  Widget _actionButton(IconData icon, Color color, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.only(left: 8),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, color: color, size: 22),
-      ),
+  // ================= USER SELECT + SEND REQUEST (RESTORED) =================
+  Future<void> openUserSelector(int recipeId, String recipeName) async {
+    final users = await ApiService.getFridgeUsers(widget.fridgeId);
+    List<int> selectedUsers = [];
+
+    showDialog(
+      context: context,
+      builder: (_) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text("Select User"),
+              content: SizedBox(
+                width: double.maxFinite,
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: users.length,
+                  itemBuilder: (context, index) {
+                    final u = users[index];
+                    return CheckboxListTile(
+                      title: Text(u["u_Name"]),
+                      value: selectedUsers.contains(u["u_Id"]),
+                      onChanged: (val) {
+                        setState(() {
+                          if (val == true) {
+                            selectedUsers.add(u["u_Id"]);
+                          } else {
+                            selectedUsers.remove(u["u_Id"]);
+                          }
+                        });
+                      },
+                    );
+                  },
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text("Cancel"),
+                ),
+                ElevatedButton(
+                  onPressed: () async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    final nav = Navigator.of(context);
+                    nav.pop();
+                    for (int id in selectedUsers) {
+                      await ApiService.sendRecipeRequest(
+                        fridgeId: widget.fridgeId,
+                        recipeId: recipeId,
+                        userId: widget.userId,
+                        targetUserId: id,
+                        userName: widget.userName,
+                        recipeName: recipeName,
+                      );
+                    }
+                    if (!mounted) return;
+                    messenger.showSnackBar(
+                      const SnackBar(content: Text("Request Sent ✅")),
+                    );
+                  },
+                  child: const Text("Send"),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: const Color(0xfff4f6fb),
       appBar: AppBar(
+        title: const Text("🍽 Recipes"),
         centerTitle: true,
-        backgroundColor: Colors.green[700],
-        elevation: 0,
+        backgroundColor: Colors.green.shade700,
       ),
-      body: isLoading
+      body: loading
           ? const Center(child: CircularProgressIndicator())
-          : recipes.isEmpty
-          ? const Center(
-              child: Text(
-                "No recipes found 🍽️",
-                style: TextStyle(fontSize: 16),
-              ),
-            )
-          : ListView.builder(
-              padding: const EdgeInsets.all(14),
-              itemCount: recipes.length,
-              itemBuilder: (context, index) {
-                final r = recipes[index];
-
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 18),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.08),
-                        blurRadius: 10,
-                        offset: const Offset(0, 5),
+          : Column(
+              children: [
+                // 🔍 1. SEARCH BAR
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: TextField(
+                    controller: searchController,
+                    onChanged: (val) => applyFilters(),
+                    decoration: InputDecoration(
+                      hintText: "Search recipes...",
+                      prefixIcon: const Icon(Icons.search),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: BorderSide.none,
                       ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Stack(
-                      children: [
-                        _buildRecipeImage(r['recipe_Image']),
-
-                        // Gradient overlay
-                        Container(
-                          height: 220,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Colors.black.withOpacity(0.6),
-                                Colors.transparent,
-                              ],
-                              begin: Alignment.bottomCenter,
-                              end: Alignment.topCenter,
-                            ),
-                          ),
-                        ),
-
-                        // Content
-                        Positioned(
-                          bottom: 15,
-                          left: 15,
-                          right: 15,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  r['recipe_Name'] ?? "Unnamed Recipe",
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-
-                              Row(
-                                children: [
-                                  _actionButton(
-                                    Icons.delete,
-                                    Colors.redAccent,
-                                    () async {
-                                      bool confirm =
-                                          await showDialog(
-                                            context: context,
-                                            builder: (ctx) => AlertDialog(
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(15),
-                                              ),
-                                              title: const Text("Delete?"),
-                                              content: const Text(
-                                                "Remove this recipe?",
-                                              ),
-                                              actions: [
-                                                TextButton(
-                                                  onPressed: () =>
-                                                      Navigator.pop(ctx, false),
-                                                  child: const Text("No"),
-                                                ),
-                                                TextButton(
-                                                  onPressed: () =>
-                                                      Navigator.pop(ctx, true),
-                                                  child: const Text("Yes"),
-                                                ),
-                                              ],
-                                            ),
-                                          ) ??
-                                          false;
-
-                                      if (!confirm) return;
-
-                                      try {
-                                        final success =
-                                            await ApiService.deleteRecipe(
-                                              r['recipe_Id'],
-                                            );
-
-                                        if (success == true) {
-                                          setState(() {
-                                            recipes.removeWhere(
-                                              (item) =>
-                                                  item['recipe_Id'] ==
-                                                  r['recipe_Id'],
-                                            );
-                                          });
-
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            const SnackBar(
-                                              content: Text("Recipe deleted ✅"),
-                                            ),
-                                          );
-                                        } else {
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            const SnackBar(
-                                              content: Text("Delete failed ❌"),
-                                            ),
-                                          );
-                                        }
-                                      } catch (e) {
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          const SnackBar(
-                                            content: Text("Server error ❌"),
-                                          ),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                  _actionButton(
-                                    Icons.check_circle,
-                                    Colors.green,
-                                    () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) =>
-                                              CheckIngredientsScreen(
-                                                fridgeId: widget.fridgeId,
-                                                recipeId: r['recipe_Id'],
-                                              ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ),
                   ),
-                );
-              },
+                ),
+
+                // 📂 2. RECIPE CATEGORIES
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    children: recipeCategories.map((cat) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(cat),
+                          selected: selectedCategory == cat,
+                          selectedColor: Colors.green.shade200,
+                          onSelected: (selected) {
+                            setState(() => selectedCategory = cat);
+                            applyFilters();
+                          },
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+
+                // 📝 3. RECIPE LIST
+                Expanded(
+                  child: filteredRecipes.isEmpty
+                      ? const Center(child: Text("No recipes found 🥣"))
+                      : ListView.builder(
+                          padding: const EdgeInsets.all(16),
+                          itemCount: filteredRecipes.length,
+                          itemBuilder: (context, i) {
+                            final r = filteredRecipes[i];
+                            return recipeCard(r);
+                          },
+                        ),
+                ),
+              ],
             ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          final added = await Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => AddRecipeScreen(fridgeId: widget.fridgeId),
+    );
+  }
+
+  // 🖼️ UI CARD WIDGET
+  Widget recipeCard(Map r) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: Colors.white,
+        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            child: Image.memory(
+              base64Decode(r['recipe_Image'] ?? ""),
+              height: 180,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (c, e, s) => Container(
+                height: 180,
+                color: Colors.grey[300],
+                child: const Icon(Icons.image_not_supported, size: 50),
+              ),
             ),
-          );
-          if (added == true) fetchRecipes();
-        },
-        label: const Text("Add Recipe"),
-        icon: const Icon(Icons.add),
-        backgroundColor: Colors.green[700],
+          ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  r['recipe_Name'] ?? "",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    // CHECK BUTTON
+                    ElevatedButton.icon(
+                      icon: const Icon(Icons.check, size: 18),
+                      label: const Text("Check"),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => CheckIngredientsScreen(
+                              fridgeId: widget.fridgeId,
+                              recipeId: r['recipe_Id'],
+                              recipeName: r['recipe_Name'] ?? "",
+                              userId: widget.userId,
+                              userName: widget.userName,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const SizedBox(width: 8),
+                    // SEND BUTTON
+                    ElevatedButton.icon(
+                      icon: const Icon(Icons.send, size: 18),
+                      label: const Text("Send"),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                      ),
+                      onPressed: () {
+                        openUserSelector(
+                          r['recipe_Id'],
+                          r['recipe_Name'] ?? "",
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

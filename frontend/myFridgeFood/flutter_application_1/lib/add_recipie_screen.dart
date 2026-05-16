@@ -17,6 +17,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
   final _ingredientNameController = TextEditingController();
   final _quantityController = TextEditingController();
   final _customUnitController = TextEditingController();
+  final _servingsController = TextEditingController(text: "1");
 
   final ImagePicker _picker = ImagePicker();
 
@@ -99,11 +100,20 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
   Future<void> saveRecipe() async {
     if (_recipeNameController.text.isEmpty || _ingredients.isEmpty) return;
     setState(() => isSaving = true);
+    final servings = int.tryParse(_servingsController.text) ?? 1;
+
+    if (servings <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Servings must be at least 1")),
+      );
+      return;
+    }
     try {
       final recipeId = await ApiService.addRecipe(
         _recipeNameController.text,
         widget.fridgeId,
         _base64Image,
+        servings, // 🔥 NEW
       );
 
       // 🔥 Ingredient name bhi send kar rahe backend ko
@@ -162,6 +172,15 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
             TextField(
               controller: _recipeNameController,
               decoration: const InputDecoration(labelText: "Recipe Name"),
+            ),
+            const SizedBox(height: 10),
+
+            TextField(
+              controller: _servingsController,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: "Servings (No. of persons)",
+              ),
             ),
             const SizedBox(height: 20),
 

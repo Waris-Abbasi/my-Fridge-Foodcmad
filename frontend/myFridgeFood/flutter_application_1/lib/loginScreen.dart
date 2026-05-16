@@ -3,7 +3,7 @@ import 'FirstTimeSetupScreen.dart';
 import 'api_service.dart';
 import 'main_screen.dart';
 import 'signup_screen.dart';
-import 'select_fridge_screen.dart'; // 🔥 add this
+import 'select_fridge_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -24,6 +24,8 @@ class _LoginScreenState extends State<LoginScreen> {
     final password = passwordController.text.trim();
 
     if (email.isEmpty || password.isEmpty) {
+      print(" VALIDATION ERROR: Empty fields");
+
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text("All fields are required")));
@@ -33,58 +35,79 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => loading = true);
 
     try {
+      print(" LOGIN REQUEST STARTED");
+      print(" Email: $email");
+      print(" Password: $password");
+
       final List result = await ApiService.login(email, password);
 
-      print("LOGIN RESPONSE: $result");
+      print(" RAW LOGIN RESPONSE: $result");
 
       if (result.isEmpty) {
+        print(" LOGIN FAILED: Empty response");
         throw Exception("Invalid Email or Password");
       }
 
-      int userId = result[0]['u_Id'];
+      print("👤 USER DATA: ${result[0]}");
 
-      // 🔥 filter valid fridges
+      int userId = result[0]['u_Id'];
+      String userName = result[0]['u_Name'];
+
+      print(" USER ID: $userId");
+      print(" USER NAME: $userName");
+
       List fridges = result.where((e) => e['fridgeId'] != 0).toList();
 
-      print("USER ID: $userId");
-      print("FRIDGES: $fridges");
+      print(" FRIDGES LIST: $fridges");
 
-      // ✅ CASE 1: No fridge
+      // navigation debug
+      print(" NAVIGATION STARTED");
+
+      if (!mounted) return;
+
       if (fridges.isEmpty) {
+        print(" GOING TO FIRST TIME SETUP");
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
             builder: (_) => FirstTimeSetupScreen(userId: userId),
           ),
         );
-      }
-      // ✅ CASE 2: Single fridge → direct open
-      else if (fridges.length == 1) {
+      } else if (fridges.length == 1) {
+        print(" GOING TO MAIN SCREEN");
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (_) =>
-                MainScreen(userId: userId, fridgeId: fridges[0]['fridgeId']),
+            builder: (_) => MainScreen(
+              userId: userId,
+              fridgeId: fridges[0]['fridgeId'],
+              userName: userName,
+            ),
           ),
         );
-      }
-      // ✅ CASE 3: Multiple fridges → selection screen
-      else {
+      } else {
+        print(" GOING TO SELECT FRIDGE SCREEN");
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (_) =>
-                SelectFridgeScreen(userId: userId, fridges: fridges),
+            builder: (_) => SelectFridgeScreen(
+              userId: userId,
+              userName: userName,
+              fridges: fridges,
+            ),
           ),
         );
       }
     } catch (e) {
-      print("LOGIN ERROR: $e");
+      print(" LOGIN ERROR CAUGHT:");
+      print(" ERROR TYPE: ${e.runtimeType}");
+      print("ERROR DETAILS: $e");
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text("Login Error: $e"), backgroundColor: Colors.red),
       );
     } finally {
+      print(" LOGIN PROCESS ENDED");
       setState(() => loading = false);
     }
   }

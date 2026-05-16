@@ -1,0 +1,663 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\itemsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\itemsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\notificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\notificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\itemscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\itemscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\notificationsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\notificationsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\fridgecatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\fridgecatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\fridgecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\fridgecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\fridgeusersrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\fridgeusersrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\fridgeuserscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\fridgeuserscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\fridgeuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\fridgeuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\recipeingredient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\recipeingredient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\recipesrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\recipesrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\recipescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\recipescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\userrepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\userrepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\recipeingredientscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\recipeingredientscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\recipeingredientsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\recipeingredientsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\fridgerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\fridgerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\recipe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\recipe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\fridgejoinrequestrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\fridgejoinrequestrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\fridgecat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\fridgecat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\fridgejoinrequestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\fridgejoinrequestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\fridgejoinrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\fridgejoinrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\fridge.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\fridge.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\activitylog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\activitylog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\controllers\\activitylogscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\controllers\\activitylogscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\activitylogsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\activitylogsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\repositories\\fridgecatrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\repositories\\fridgecatrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\models\\fridgeitempreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\models\\fridgeitempreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|c:\\users\\obs-agp\\source\\repos\\myfridgeapi\\myfridgeapi\\myfridgeapi.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{973FDE77-1543-6DF2-13B7-A480FDF41561}|MyFridgeAPI\\MyFridgeAPI.csproj|solutionrelative:myfridgeapi\\myfridgeapi.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ItemsRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\ItemsRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\ItemsRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\ItemsRepository.cs*",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\ItemsRepository.cs*",
+              "ViewState": "AgIAALoAAAAAAAAAAAAkwD0CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T14:41:32.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ItemsController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\ItemsController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\ItemsController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\ItemsController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\ItemsController.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAIwGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T14:45:55.066Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FridgeController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\FridgeController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\FridgeController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\FridgeController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\FridgeController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T09:57:09.769Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "NotificationsRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\NotificationsRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\NotificationsRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\NotificationsRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\NotificationsRepository.cs",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAmwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T10:53:47.127Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NotificationsController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\NotificationsController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\NotificationsController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\NotificationsController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\NotificationsController.cs",
+              "ViewState": "AgIAAOoAAAAAAAAAAAAkwPEAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T14:44:32.902Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "userController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\userController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\userController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\userController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\userController.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAIwEgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-13T15:18:45.231Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Item.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\Item.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\Item.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\Item.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\Item.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAA8wA4AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T14:52:28.348Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FridgeCatController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\FridgeCatController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\FridgeCatController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\FridgeCatController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\FridgeCatController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T13:38:45.118Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Notification.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\Notification.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\Notification.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\Notification.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\Notification.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAMAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T11:58:28.492Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CategoryController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\CategoryController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\CategoryController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\CategoryController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\CategoryController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAxwBIAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T12:16:23.712Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FridgeUsersRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\FridgeUsersRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\FridgeUsersRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\FridgeUsersRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\FridgeUsersRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEBAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T12:09:15.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FridgeUsersController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\FridgeUsersController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\FridgeUsersController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\FridgeUsersController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\FridgeUsersController.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAADwv04AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T11:55:34.382Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "FridgeUser.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\FridgeUser.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\FridgeUser.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\FridgeUser.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\FridgeUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T11:54:53.529Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "RecipeIngredient.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\RecipeIngredient.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\RecipeIngredient.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\RecipeIngredient.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\RecipeIngredient.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T11:57:34.298Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "RecipesRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\RecipesRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\RecipesRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\RecipesRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\RecipesRepository.cs",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAiwMcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T17:44:52.474Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "RecipesController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\RecipesController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\RecipesController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\RecipesController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\RecipesController.cs",
+              "ViewState": "AgIAANQAAAAAAAAAAAAuwOAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T07:33:41.771Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "user.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\user.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\user.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\user.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\user.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T14:59:19.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "userRepositories.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\userRepositories.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\userRepositories.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\userRepositories.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\userRepositories.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAcwI4AAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-13T15:19:20.95Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "RecipeIngredientsController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\RecipeIngredientsController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\RecipeIngredientsController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\RecipeIngredientsController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\RecipeIngredientsController.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAwwEoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T14:40:07.663Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "RecipeIngredientsRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\RecipeIngredientsRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\RecipeIngredientsRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\RecipeIngredientsRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\RecipeIngredientsRepository.cs",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAcwIkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-08T09:57:31.789Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "FridgeRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\FridgeRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\FridgeRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\FridgeRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\FridgeRepository.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAwwGcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T12:03:09.868Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\appsettings.json",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\appsettings.json",
+              "RelativeToolTip": "MyFridgeAPI\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-08T10:03:12.196Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Program.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Program.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Program.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Program.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwCgAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T16:46:51.992Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Properties\\launchSettings.json",
+              "RelativeToolTip": "MyFridgeAPI\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-13T20:32:25.167Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Recipe.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\Recipe.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\Recipe.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\Recipe.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\Recipe.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T11:56:41.049Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "CategoryRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\CategoryRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\CategoryRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\CategoryRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\CategoryRepository.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAD4AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T12:18:00.92Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "FridgeJoinRequestRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\FridgeJoinRequestRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\FridgeJoinRequestRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\FridgeJoinRequestRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\FridgeJoinRequestRepository.cs",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAqwGsAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T14:40:14.145Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "FridgeCat.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\FridgeCat.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\FridgeCat.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\FridgeCat.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\FridgeCat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T11:51:11.278Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "FridgeJoinRequestController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\FridgeJoinRequestController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\FridgeJoinRequestController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\FridgeJoinRequestController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\FridgeJoinRequestController.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAACUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T14:41:34.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "FridgeJoinRequest.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\FridgeJoinRequest.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\FridgeJoinRequest.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\FridgeJoinRequest.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\FridgeJoinRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T14:39:25.35Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "fridge.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\fridge.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\fridge.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\fridge.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\fridge.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAUwBQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T11:57:06.383Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "ActivityLog.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\ActivityLog.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\ActivityLog.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\ActivityLog.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\ActivityLog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAwwA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T14:39:54.062Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "WeatherForecastController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\WeatherForecastController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\WeatherForecastController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\WeatherForecastController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T13:34:50.793Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ActivityLogsController.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\ActivityLogsController.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Controllers\\ActivityLogsController.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Controllers\\ActivityLogsController.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Controllers\\ActivityLogsController.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAUwCEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T16:12:23.198Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "ActivityLogsRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\ActivityLogsRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\ActivityLogsRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\ActivityLogsRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\ActivityLogsRepository.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAqwDoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T16:13:57.356Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Category.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\Category.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\Category.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\Category.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\Category.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T11:53:36.881Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "FridgeCatRepository.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\FridgeCatRepository.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Repositories\\FridgeCatRepository.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Repositories\\FridgeCatRepository.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Repositories\\FridgeCatRepository.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAuwE8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T12:06:20.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "FridgeItemPreservation.cs",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\FridgeItemPreservation.cs",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\Models\\FridgeItemPreservation.cs",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\Models\\FridgeItemPreservation.cs",
+              "RelativeToolTip": "MyFridgeAPI\\Models\\FridgeItemPreservation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T11:55:48.882Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "MyFridgeAPI",
+              "DocumentMoniker": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\MyFridgeAPI.csproj",
+              "RelativeDocumentMoniker": "MyFridgeAPI\\MyFridgeAPI.csproj",
+              "ToolTip": "C:\\Users\\OBS-AGP\\source\\repos\\MyFridgeAPI\\MyFridgeAPI\\MyFridgeAPI.csproj",
+              "RelativeToolTip": "MyFridgeAPI\\MyFridgeAPI.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-08T10:58:17.61Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

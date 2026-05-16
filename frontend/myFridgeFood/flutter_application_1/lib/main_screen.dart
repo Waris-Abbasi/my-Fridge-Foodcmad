@@ -6,13 +6,20 @@ import 'history_screen.dart';
 import 'CreateFridgeScreen.dart';
 import 'JoinFridgeScreen.dart';
 import 'pair_user_screen.dart';
-import 'notification_screen.dart'; // 🔔 ADD THIS
+import 'notification_screen.dart';
+import 'api_service.dart';
 
 class MainScreen extends StatefulWidget {
   final int userId;
   final int fridgeId;
+  final String userName;
 
-  const MainScreen({super.key, required this.userId, required this.fridgeId});
+  const MainScreen({
+    super.key,
+    required this.userId,
+    required this.fridgeId,
+    required this.userName,
+  });
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -20,6 +27,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int currentIndex = 0;
+  int notificationCount = 0;
 
   final List<String> titles = [
     "My Fridge Items",
@@ -29,11 +37,34 @@ class _MainScreenState extends State<MainScreen> {
   ];
 
   late final List<Widget> screens = [
-    HomeScreen(userId: widget.userId, fridgeId: widget.fridgeId),
+    HomeScreen(userId: widget.userId, fridgeId: widget.fridgeId, userName: ''),
     ShoppingListScreen(fridgeId: widget.fridgeId),
-    RecipeScreen(fridgeId: widget.fridgeId),
-    FridgeUsersScreen(fridgeId: widget.fridgeId),
+    RecipeScreen(
+      fridgeId: widget.fridgeId,
+      userId: widget.userId,
+      userName: widget.userName,
+    ),
+    FridgeUsersScreen(fridgeId: widget.fridgeId, currentUserId: widget.userId),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    loadNotificationCount();
+  }
+
+  Future<void> loadNotificationCount() async {
+    try {
+      final data = await ApiService.getNotifications(
+        widget.userId,
+        widget.fridgeId,
+      );
+
+      setState(() {
+        notificationCount = data.length;
+      });
+    } catch (_) {}
+  }
 
   void openHistory() {
     Navigator.push(
@@ -74,7 +105,10 @@ class _MainScreenState extends State<MainScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => CreateFridgeScreen(userId: widget.userId),
+                    builder: (_) => CreateFridgeScreen(
+                      userId: widget.userId,
+                      userName: widget.userName,
+                    ),
                   ),
                 );
               },
@@ -90,10 +124,10 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
 
-      // ================= APP BAR =================
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.green,
+        centerTitle: true,
         title: Text(
           titles[currentIndex],
           style: const TextStyle(
@@ -104,53 +138,60 @@ class _MainScreenState extends State<MainScreen> {
         iconTheme: const IconThemeData(color: Colors.white),
 
         actions: [
-          // 🔔 NOTIFICATION ICON + BADGE
           Stack(
             children: [
               IconButton(
                 icon: const Icon(Icons.notifications),
-                onPressed: () {
-                  Navigator.push(
+                onPressed: () async {
+                  await Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => NotificationScreen(userId: widget.userId),
+                      builder: (_) => NotificationScreen(
+                        userId: widget.userId,
+                        fridgeId: widget.fridgeId,
+                        //userName: widget.userName,
+                      ),
                     ),
                   );
+
+                  // 🔥 refresh count after returning
+                  loadNotificationCount();
                 },
               ),
 
-              // 🔴 STATIC BADGE (later dynamic bana dena)
-              Positioned(
-                right: 8,
-                top: 8,
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
-                    color: Colors.red,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Text(
-                    "!",
-                    style: TextStyle(color: Colors.white, fontSize: 10),
+              if (notificationCount > 0)
+                Positioned(
+                  right: 8,
+                  top: 8,
+                  child: Container(
+                    padding: const EdgeInsets.all(5),
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      notificationCount.toString(),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
 
           IconButton(icon: const Icon(Icons.history), onPressed: openHistory),
-
           IconButton(icon: const Icon(Icons.more_vert), onPressed: showMenu),
         ],
       ),
 
-      // ================= BODY =================
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 300),
         child: screens[currentIndex],
       ),
 
-      // ================= BOTTOM NAV =================
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
         selectedItemColor: Colors.green,
@@ -169,7 +210,7 @@ class _MainScreenState extends State<MainScreen> {
             icon: Icon(Icons.restaurant_menu),
             label: "Recipes",
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.link), label: "Users"),
+          BottomNavigationBarItem(icon: Icon(Icons.group), label: "Users"),
         ],
       ),
     );

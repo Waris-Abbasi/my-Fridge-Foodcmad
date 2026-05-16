@@ -4,11 +4,17 @@ import 'api_service.dart';
 class CheckIngredientsScreen extends StatefulWidget {
   final int fridgeId;
   final int recipeId;
+  final String recipeName;
+  final int userId;
+  final String userName;
 
   const CheckIngredientsScreen({
     super.key,
     required this.fridgeId,
     required this.recipeId,
+    required this.recipeName,
+    required this.userId,
+    required this.userName,
   });
 
   @override
@@ -16,241 +22,189 @@ class CheckIngredientsScreen extends StatefulWidget {
 }
 
 class _CheckIngredientsScreenState extends State<CheckIngredientsScreen> {
-  List<Map<String, dynamic>> ingredientsResult = [];
-  bool checking = false;
+  List ingredients = [];
+  bool loading = false;
   int persons = 1;
-  final TextEditingController _personsController = TextEditingController(
-    text: "1",
-  );
 
-  Future<void> checkIngredients() async {
-    setState(() => checking = true);
-    try {
-      final result = await ApiService.checkIngredients(
-        fridgeId: widget.fridgeId,
-        recipeId: widget.recipeId,
-        persons: persons,
-      );
-      setState(() {
-        ingredientsResult = List<Map<String, dynamic>>.from(result);
-        checking = false;
-      });
-    } catch (e) {
-      setState(() => checking = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Error: $e"), backgroundColor: Colors.red),
-      );
-    }
+  bool get isMissing => ingredients.any((e) => e['status'] == "missing");
+
+  Future<void> check() async {
+    setState(() => loading = true);
+
+    final data = await ApiService.checkIngredients(
+      fridgeId: widget.fridgeId,
+      recipeId: widget.recipeId,
+      persons: persons,
+    );
+
+    setState(() {
+      ingredients = data;
+      loading = false;
+    });
   }
 
-  void _sendActionNotification(bool isCooking) {
-    String title = isCooking ? "Cooking Started! 🍳" : "Missing Items! ⚠️";
-    String msg = isCooking ? "Recipie is being cooked." : "items are missing";
+  Future<void> startCooking() async {
+    if (isMissing) {
+      final missingList = ingredients
+          .where(
+            (e) => e['status'].toString().toLowerCase().trim() == "missing",
+          )
+          .map((e) {
+            double required = double.tryParse(e['required'].toString()) ?? 0;
+            double available = double.tryParse(e['available'].toString()) ?? 0;
 
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) => Container(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isCooking ? Icons.restaurant_menu : Icons.notification_important,
-              size: 50,
-              color: isCooking ? Colors.blue : Colors.orange,
-            ),
-            const SizedBox(height: 15),
-            Text(
-              title,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              msg,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey[700]),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: isCooking ? Colors.blue : Colors.orange,
-                minimumSize: const Size(double.infinity, 50),
-              ),
+            double missingQty = required - available;
+
+            return {
+              "Name": e['name'], // ✅ FIXED
+              "Quantity": missingQty,
+              "Unit": e['unit'],
+            };
+          })
+          .toList();
+
+      await ApiService.sendMissingIngredients(
+        fridgeId: widget.fridgeId,
+        recipeId: widget.recipeId,
+        userId: widget.userId,
+        ingredients: missingList,
+      );
+
+      final msg = ingredients
+          .where(
+            (e) => e['status'].toString().toLowerCase().trim() == "missing",
+          )
+          .map((e) {
+            double required = double.tryParse(e['required'].toString()) ?? 0;
+            double available = double.tryParse(e['available'].toString()) ?? 0;
+
+            double missingQty = required - available;
+
+            return "${e['name']} : missing ${missingQty.toStringAsFixed(1)} ${e['unit']}";
+          })
+          .join("\n");
+
+      showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+          title: const Text("Missing Ingredients"),
+          content: Text(msg),
+          actions: [
+            TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text("Done", style: TextStyle(color: Colors.white)),
+              child: const Text("OK"),
             ),
           ],
         ),
+      );
+
+      return;
+    }
+
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text("Start Cooking"),
+        content: const Text("Continue cooking?"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(context);
+
+              setState(() => loading = true);
+
+              try {
+                await ApiService.acceptCooking(
+                  fridgeId: widget.fridgeId,
+                  recipeId: widget.recipeId,
+                  userId: widget.userId,
+                  userName: widget.userName,
+                  recipeName: widget.recipeName,
+                );
+
+                await ApiService.startCooking(
+                  fridgeId: widget.fridgeId,
+                  recipeId: widget.recipeId,
+                  persons: persons,
+                  userId: widget.userId,
+                  userName: widget.userName,
+                );
+
+                setState(() => loading = false);
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("Cooking started 🍳")),
+                );
+
+                Navigator.pop(context);
+              } catch (e) {
+                setState(() => loading = false);
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text("Error: $e")));
+              }
+            },
+            child: const Text("Yes"),
+          ),
+        ],
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    bool hasMissing = ingredientsResult.any(
-      (ing) => ing['status'] == "missing",
-    );
-    bool hasData = ingredientsResult.isNotEmpty;
-
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: const Color(0xfff4f6fb),
       appBar: AppBar(
-        title: const Text(
-          "Recipe Inventory Check",
-          style: TextStyle(fontWeight: FontWeight.w600),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-        elevation: 0.5,
+        title: Text(widget.recipeName),
+        backgroundColor: Colors.green,
       ),
       body: Column(
         children: [
-          // 🔹 Header Section
           Container(
-            padding: const EdgeInsets.all(20),
-            color: Colors.white,
-            child: Column(
+            margin: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _personsController,
-                        keyboardType: TextInputType.number,
-                        onChanged: (val) => persons = int.tryParse(val) ?? 1,
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(Icons.people_outline),
-                          labelText: "Serving Size (Persons)",
-                          filled: true,
-                          fillColor: Colors.grey[100],
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    SizedBox(
-                      height: 55,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green[600],
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        onPressed: checkIngredients,
-                        child: const Text(
-                          "Check",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                Expanded(
+                  child: TextField(
+                    keyboardType: TextInputType.number,
+                    onChanged: (v) =>
+                        setState(() => persons = int.tryParse(v) ?? 1),
+                    decoration: const InputDecoration(hintText: "Persons"),
+                  ),
                 ),
+                ElevatedButton(onPressed: check, child: const Text("Check")),
               ],
             ),
           ),
-
-          // 🔹 Ingredients List
           Expanded(
-            child: checking
+            child: loading
                 ? const Center(child: CircularProgressIndicator())
-                : !hasData
-                ? Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.inventory_2_outlined,
-                          size: 80,
-                          color: Colors.grey[400],
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          "lets check the inventory",
-                          style: TextStyle(color: Colors.grey[600]),
-                        ),
-                      ],
-                    ),
-                  )
                 : ListView.builder(
-                    padding: const EdgeInsets.all(15),
-                    itemCount: ingredientsResult.length,
-                    itemBuilder: (context, index) {
-                      final ing = ingredientsResult[index];
-                      bool isAvailable = ing['status'] == "available";
-
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(15),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
+                    itemCount: ingredients.length,
+                    itemBuilder: (c, i) {
+                      final ing = ingredients[i];
+                      return ListTile(
+                        leading: Icon(
+                          ing['status'] == "missing"
+                              ? Icons.close
+                              : Icons.check,
+                          color: ing['status'] == "missing"
+                              ? Colors.red
+                              : Colors.green,
                         ),
-                        child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 8,
-                          ),
-                          leading: CircleAvatar(
-                            backgroundColor: isAvailable
-                                ? Colors.green[50]
-                                : Colors.red[50],
-                            child: Icon(
-                              isAvailable ? Icons.check : Icons.close,
-                              color: isAvailable ? Colors.green : Colors.red,
-                            ),
-                          ),
-                          title: Text(
-                            ing['name'].toString().toUpperCase(),
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
-                          subtitle: RichText(
-                            text: TextSpan(
-                              style: TextStyle(
-                                color: Colors.grey[600],
-                                fontSize: 13,
-                              ),
-                              children: [
-                                const TextSpan(text: "Need: "),
-                                TextSpan(
-                                  text: "${ing['required']}g",
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                const TextSpan(text: "  |  In Fridge: "),
-                                TextSpan(
-                                  text: "${ing['available']}g",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: isAvailable
-                                        ? Colors.green[700]
-                                        : Colors.red[700],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                        title: Text(ing['name']),
+                        subtitle: Text(
+                          "Need: ${ing['required']} | Have: ${ing['available']}",
                         ),
                       );
                     },
@@ -258,45 +212,16 @@ class _CheckIngredientsScreenState extends State<CheckIngredientsScreen> {
           ),
         ],
       ),
-
-      // 🔥 Professional Bottom Action Bar
-      bottomNavigationBar: hasData && !checking
-          ? Container(
-              padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
-              ),
-              child: ElevatedButton.icon(
-                onPressed: () => _sendActionNotification(!hasMissing),
-                icon: Icon(
-                  hasMissing
-                      ? Icons.warning_amber_rounded
-                      : Icons.restaurant_menu,
-                ),
-                label: Text(
-                  hasMissing
-                      ? "Alert Family: ingredients are missing!"
-                      : "Everything's Ready: Start Cooking!",
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: hasMissing
-                      ? Colors.orange[800]
-                      : Colors.blue[800],
-                  minimumSize: const Size(double.infinity, 55),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                ),
-              ),
-            )
-          : null,
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(12),
+        child: ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: isMissing ? Colors.orange : Colors.green,
+          ),
+          onPressed: startCooking,
+          child: Text(isMissing ? "Ingredients Missing" : "Start Cooking"),
+        ),
+      ),
     );
   }
 }
